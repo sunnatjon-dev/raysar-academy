@@ -237,8 +237,6 @@ p { margin: 0; }
 
 .test { background: var(--oq); border-radius: var(--radius); padding: 28px; border: 1px solid var(--chiziq); box-shadow: var(--soya); }
 .test__tepa { display: flex; justify-content: space-between; font-weight: 800; color: var(--xira); }
-.test__chiziq { height: 8px; border-radius: 8px; background: var(--kok-och); margin: 12px 0 22px; overflow: hidden; }
-.test__chiziq span { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, var(--sariq), var(--kok)); transition: width .4s; }
 .test__savol { font-size: clamp(20px, 2.4vw, 24px); margin-bottom: 18px; }
 .test__javoblar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .javob {
@@ -543,3 +541,38 @@ p { margin: 0; }
   font: 700 clamp(17px, 2.2vw, 22px)/1.3 var(--matn-shrift);
   color: var(--sariq);
 }
+
+/* ---------- Cheksiz o'yin: daraja, zinapoya, vaqt ---------- */
+.test__tepa { align-items: center; gap: 12px; flex-wrap: wrap; }
+.daraja {
+  padding: 6px 14px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--kok), var(--kok-toq)); color: #fff;
+  font-size: 14px; font-weight: 800;
+}
+.test__rekord { margin-left: 10px; color: #b45309; }
+
+.zinapoya { list-style: none; padding: 0; margin: 16px 0 12px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; }
+.zinapoya li {
+  display: grid; place-items: end center;
+  padding-bottom: 4px; border-radius: 8px 8px 4px 4px;
+  background: var(--kok-och); color: var(--xira);
+  font: 800 12px/1 var(--matn-shrift);
+  transition: background .3s, color .3s, transform .3s;
+}
+.zinapoya li:nth-child(1) { height: 22px; } .zinapoya li:nth-child(2) { height: 28px; } .zinapoya li:nth-child(3) { height: 34px; }
+.zinapoya li:nth-child(4) { height: 40px; } .zinapoya li:nth-child(5) { height: 46px; } .zinapoya li:nth-child(6) { height: 52px; }
+.zinapoya li.otildi { background: #a7f3d0; color: #065f46; }
+.zinapoya li.hozir { background: linear-gradient(180deg, var(--sariq), #f59e0b); color: #422006; transform: translateY(-3px); box-shadow: 0 8px 16px -8px rgba(245, 158, 11, .9); }
+
+.test__vaqt { height: 10px; border-radius: 10px; background: var(--kok-och); margin-bottom: 20px; overflow: hidden; }
+.test__vaqt span { display: block; height: 100%; width: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--yashil), var(--kok)); }
+.test__vaqt span.shoshil { background: linear-gradient(90deg, #f43f5e, #fb923c); }
+
+.test__raqam { font-weight: 800; color: var(--xira); margin-bottom: 6px; }
+.test__ekran { text-align: center; padding: 6px 0 4px; }
+.test__ekran h3 { font-size: 24px; margin-bottom: 10px; }
+.test__ekran p { margin-top: 8px; }
+.test__ekran .tugma { margin-top: 20px; }
+.test__ekran .bosh__tugmalar { justify-content: center; }
+.test__togrisi { display: inline-block; margin-top: 12px !important; padding: 8px 14px; border-radius: 12px; background: #d1fae5; color: #065f46; font-weight: 800; }
+.test__xabar { min-height: 1.6em; margin-top: 14px; text-align: center; font-weight: 800; color: var(--kok-toq); }

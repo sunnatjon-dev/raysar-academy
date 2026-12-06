@@ -232,8 +232,8 @@
     <section class="bolim bolim--rangli" id="oyin">
       <div class="bolim__bosh paydo">
         <p class="belgi">Play &amp; learn</p>
-        <h2>Bir daqiqalik o‘yin</h2>
-        <p class="bolim__izoh">Ingliz tilingizni sinab ko‘ring — natijangiz darhol chiqadi!</p>
+        <h2>Qayergacha yeta olasiz? 🚀</h2>
+        <p class="bolim__izoh">Har bir to‘g‘ri javobdan keyin savollar qiyinlashadi. Bitta xato — o‘yin boshidan boshlanadi!</p>
       </div>
 
       <div class="oyin-joy">
@@ -247,23 +247,47 @@
         </article>
 
         <!-- Test -->
-        <article class="test paydo" aria-live="polite">
+        <!-- Cheksiz o'yin: har to'g'ri javobda qiyinlashadi, xato bo'lsa — boshidan -->
+        <article class="test paydo">
           <div class="test__tepa">
-            <span id="test-raqam">Savol 1 / 6</span>
-            <span id="test-ball">⭐ 0</span>
+            <span class="daraja" id="test-daraja">A1 · Starter</span>
+            <span><span id="test-ball">✅ 0</span> <span class="test__rekord" id="test-rekord">🏆 0</span></span>
           </div>
-          <div class="test__chiziq"><span id="test-chiziq"></span></div>
-          <h3 class="test__savol" id="test-savol">—</h3>
-          <div class="test__javoblar" id="test-javoblar"></div>
-          <div class="test__natija" id="test-natija" hidden>
-            <p class="test__emoji" id="natija-emoji">🎉</p>
+          <!-- Daraja zinapoyasi: qaysi bosqichdasiz -->
+          <ol class="zinapoya" id="zinapoya" aria-label="Darajalar">
+            <li>A1</li><li>A2</li><li>B1</li><li>B2</li><li>C1</li><li>C2</li>
+          </ol>
+          <div class="test__vaqt" aria-hidden="true"><span id="test-vaqt"></span></div>
+
+          <!-- Boshlash oynasi -->
+          <div class="test__ekran" id="test-start">
+            <p class="test__emoji">🪜</p>
+            <h3>Ingliz tili zinapoyasi</h3>
+            <p>Oson savollardan boshlanadi — har bir to‘g‘ri javobdan keyin <b>qiyinlashadi</b> va vaqt <b>qisqaradi</b>. A1 dan C2 gacha 6 ta daraja bor.</p>
+            <p>❌ Bitta xato yoki vaqt tugasa — o‘yin <b>boshidan</b> boshlanadi.</p>
+            <button class="tugma tugma--sariq" type="button" id="test-boshla">▶ O‘yinni boshlash</button>
+          </div>
+
+          <!-- Savol -->
+          <div id="test-oyin" hidden>
+            <p class="test__raqam" id="test-raqam">Savol 1</p>
+            <h3 class="test__savol" id="test-savol">—</h3>
+            <div class="test__javoblar" id="test-javoblar"></div>
+          </div>
+
+          <!-- O'yin tugadi -->
+          <div class="test__ekran" id="test-natija" hidden>
+            <p class="test__emoji" id="natija-emoji">😢</p>
             <h3 id="natija-matn">—</h3>
             <p id="natija-izoh">—</p>
+            <p class="test__togrisi" id="natija-togri"></p>
             <div class="bosh__tugmalar">
-              <button class="tugma" type="button" id="test-qayta">Qaytadan 🔁</button>
+              <button class="tugma" type="button" id="test-qayta">🔁 Boshidan boshlash</button>
               <a class="tugma tugma--oq" href="#yozilish">Darsga yozilish →</a>
             </div>
           </div>
+
+          <p class="test__xabar" id="test-xabar" role="status" aria-live="polite"></p>
         </article>
       </div>
     </section>
