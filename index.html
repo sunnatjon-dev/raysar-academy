@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raysar Academy — ingliz tili o‘quv markazi</title>
+  <meta name="description" content="Raysar Academy — ingliz tili o‘quv markazi. 2 yildan beri, 200 ga yaqin o‘quvchi. Billur Market savdo majmuasi. Tel: +998 99 880 09 21.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= SOVG'A: sayt ochilganda chiqadigan maktub ================= -->
+  <div class="sovga" id="sovga" role="dialog" aria-modal="true" aria-labelledby="sovga-sarlavha">
+    <div class="sovga__ichi">
+      <!-- 1-qadam: konvert -->
+      <div class="konvert" id="konvert">
+        <div class="konvert__rasm" aria-hidden="true">
+          <span class="konvert__qopqoq"></span>
+          <span class="konvert__muhr">💛</span>
+        </div>
+        <p class="sovga__kichik">Hurmatli Muhammad Yusuf Ashurov!</p>
+        <h2 class="sovga__sarlavha" id="sovga-sarlavha">Sizga maktub bor!</h2>
+        <p class="sovga__kimdan">Raysar Academy o‘quvchilaridan 💛</p>
+        <button class="tugma tugma--sariq" type="button" id="konvert-och">Maktubni ochish 💌</button>
+      </div>
+
+      <!-- 2-qadam: maktub -->
+      <div class="maktub" id="maktub" hidden>
+        <p class="maktub__salom">Hurmatli Muhammad Yusuf Ashurov!</p>
+        <p>Assalomu alaykum! Yaxshimisiz? Markazni yopmang, iltimos. Biz sizga qo‘limizdan kelgancha yordam beramiz va bundan keyin yanada yaxshi o‘qishga harakat qilamiz.</p>
+        <p>Bu saytni esa sizga <b>sovg‘a</b> qilib tayyorladik — Raysar Academy hammaga ko‘rinsin, yangi o‘quvchilar kelsin! 🚀</p>
+        <p class="maktub__imzo">Hurmat bilan,<br><b>Raysar Academy o‘quvchilari 💛</b></p>
+        <button class="tugma" type="button" id="saytga-kir">Saytni ko‘rish ✨</button>
+      </div>
+    </div>
+    <button class="sovga__yop" type="button" id="sovga-yop" aria-label="Yopish">✕</button>
+  </div>
+  <canvas class="konfetti" id="konfetti" aria-hidden="true"></canvas>
+
+
+  <!-- ================= TEPA MENYU ================= -->
+  <header class="tepa" id="tepa">
+    <div class="tepa__ichi">
+      <a class="logo" href="#bosh" aria-label="Raysar Academy — bosh sahifa">
+        <span class="logo__belgi">RA</span>
+        <span class="logo__nom">Raysar <b>Academy</b></span>
+      </a>
+      <nav class="menyu" id="menyu" aria-label="Asosiy menyu">
+        <a href="#guruhlar">Guruhlar</a>
+        <a href="#ustozlar">Ustozlar</a>
+        <a href="#rahmat">Rahmat 💛</a>
+        <a href="#oyin">O‘yin</a>
+        <a href="#aloqa">Aloqa</a>
+      </nav>
+      <a class="tugma tugma--kichik" href="#yozilish">Darsga yozilish</a>
+      <button class="menyu-tugma" type="button" id="menyu-tugma" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="menyu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ================= BOSH QISM ================= -->
+    <section class="bosh" id="bosh">
+      <div class="bosh__matn">
+        <p class="belgi">🌍 Ingliz tili o‘quv markazi</p>
+        <h1 class="bosh__sarlavha">
+          Ingliz tilini <span class="chizilgan">biz bilan</span> o‘rganing!
+        </h1>
+        <p class="bosh__izoh">
+          Raysar Academy — 2 yildan beri o‘quvchilarga ingliz tilini o‘rgatib kelayotgan, do‘stona va quvnoq o‘quv markazi.
+          Bugun boshlang — ertaga <b>“I can!”</b> deysiz.
+        </p>
+        <div class="bosh__tugmalar">
+          <a class="tugma" href="#yozilish">Darsga yozilish →</a>
+          <a class="tugma tugma--oq" href="tel:+998998800921">📞 99 880 09 21</a>
+        </div>
+        <p class="bosh__manzil">📍 Billur Market savdo majmuasi</p>
+      </div>
+      <div class="bosh__rasm">
+        <img src="images/markaz.svg" width="600" height="500" alt="Raysar Academy binosi — chizilgan rasm">
+        <span class="pufak pufak--2">200 ga yaqin o‘quvchi 🎓</span>
+        <span class="pufak pufak--3">Let’s learn! 📚</span>
+      </div>
+    </section>
+
+    <!-- Yuguruvchi so'zlar lentasi -->
+    <!-- lenta-joy: qiyshiq lentaning chetlari sahifadan chiqib, uni yonga surilib ketadigan qilmasin -->
+    <div class="lenta-joy">
+    <div class="lenta" aria-hidden="true">
+      <div class="lenta__ichi">
+        <span>Hello</span><span>★</span><span>Learn</span><span>★</span><span>Speak</span><span>★</span><span>Dream</span><span>★</span><span>Grow</span><span>★</span><span>Believe</span><span>★</span><span>Success</span><span>★</span>
+        <span>Hello</span><span>★</span><span>Learn</span><span>★</span><span>Speak</span><span>★</span><span>Dream</span><span>★</span><span>Grow</span><span>★</span><span>Believe</span><span>★</span><span>Success</span><span>★</span>
+      </div>
+    </div>
+    </div>
+
+
+    <!-- ================= RAQAMLAR ================= -->
+    <section class="raqamlar" aria-label="Raqamlarda">
+      <div class="raqam paydo"><b data-son="2">0</b><span>yildan beri ishlaymiz</span></div>
+      <div class="raqam paydo"><b data-son="200">0</b><span>ga yaqin o‘quvchi</span></div>
+      <div class="raqam paydo"><b data-son="5">0</b><span>ustoz</span></div>
+      <div class="raqam paydo"><b data-son="5">0</b><span>guruh</span></div>
+    </section>
+
+
+    <!-- ================= NIMALARNI O'RGANASIZ ================= -->
+    <section class="bolim" id="organish">
+      <div class="bolim__bosh paydo">
+        <p class="belgi">What you’ll learn</p>
+        <h2>Nimalarni o‘rganasiz?</h2>
+      </div>
+      <div class="kartalar kartalar--4">
+        <article class="karta paydo">
+          <span class="karta__ikon" style="--rang:#dbeafe">🗣️</span>
+          <h3>Speaking</h3>
+          <p>Ingliz tilida erkin gapirish va o‘z fikringizni tushuntirish.</p>
+        </article>
+        <article class="karta paydo">
+          <span class="karta__ikon" style="--rang:#fef3c7">✍️</span>
+          <h3>Grammar</h3>
+          <p>Gaplarni to‘g‘ri tuzish — qoidalar oddiy va tushunarli tilda.</p>
+        </article>
+        <article class="karta paydo">
+          <span class="karta__ikon" style="--rang:#ffe4e6">📖</span>
+          <h3>Vocabulary</h3>
+          <p>Har kuni yangi so‘zlar — so‘z boyligingiz o‘sib boradi.</p>
+        </article>
+        <article class="karta paydo">
+          <span class="karta__ikon" style="--rang:#dcfce7">🎧</span>
+          <h3>Listening</h3>
+          <p>Eshitib tushunish — film va qo‘shiqlarni tushuna boshlaysiz.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ================= GURUHLAR ================= -->
+    <section class="bolim bolim--rangli" id="guruhlar">
+      <div class="bolim__bosh paydo">
+        <p class="belgi">Our groups</p>
+        <h2>Bizning guruhlar</h2>
+        <p class="bolim__izoh">Har bir guruhning nomi — bitta inglizcha so‘z. Ma’nosini bilasizmi? Kartani bosing!</p>
+      </div>
+      <div class="guruhlar">
+        <button class="guruh paydo" type="button" style="--rang:#2563eb" aria-pressed="false">
+          <span class="guruh__old"><span class="guruh__emoji">🚀</span><b>Progress</b><small>Bosing →</small></span>
+          <span class="guruh__orqa"><b>Progress</b><span>o‘sish, oldinga siljish</span></span>
+        </button>
+        <button class="guruh paydo" type="button" style="--rang:#7c3aed" aria-pressed="false">
+          <span class="guruh__old"><span class="guruh__emoji">🏆</span><b>Master</b><small>Bosing →</small></span>
+          <span class="guruh__orqa"><b>Master</b><span>usta, o‘z ishining ustasi</span></span>
+        </button>
+        <button class="guruh paydo" type="button" style="--rang:#e11d48" aria-pressed="false">
+          <span class="guruh__old"><span class="guruh__emoji">🎯</span><b>Focus</b><small>Bosing →</small></span>
+          <span class="guruh__orqa"><b>Focus</b><span>diqqat, e’tiborni jamlash</span></span>
+        </button>
+        <button class="guruh paydo" type="button" style="--rang:#059669" aria-pressed="false">
+          <span class="guruh__old"><span class="guruh__emoji">🧠</span><b>Smart</b><small>Bosing →</small></span>
+          <span class="guruh__orqa"><b>Smart</b><span>aqlli, zehnli</span></span>
+        </button>
+        <button class="guruh paydo" type="button" style="--rang:#d97706" aria-pressed="false">
+          <span class="guruh__old"><span class="guruh__emoji">✨</span><b>Marvel</b><small>Bosing →</small></span>
+          <span class="guruh__orqa"><b>Marvel</b><span>mo‘jiza, hayratlanarli narsa</span></span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ================= USTOZLAR ================= -->
+    <section class="bolim" id="ustozlar">
+      <div class="bolim__bosh paydo">
+        <p class="belgi">Our teachers</p>
+        <h2>Bizning ustozlar</h2>
+        <p class="bolim__izoh">Har bir o‘quvchining muvaffaqiyati ortida — ularning mehnati.</p>
+      </div>
+
+      <!-- Markaz rahbari -->
+      <article class="rahbar paydo">
+        <span class="rahbar__rasm" aria-hidden="true">MA<span class="rahbar__toj">👑</span></span>
+        <div>
+          <p class="rahbar__lavozim">Markaz rahbari</p>
+          <h3>Muhammad Yusuf Ashurov</h3>
+          <p class="rahbar__matn">2 yil davomida Raysar Academy’ni boshqarib, 200 ga yaqin o‘quvchiga ingliz tilini o‘rganish imkonini bergan inson. <b>Rahmat sizga!</b> 💛</p>
+        </div>
+      </article>
+
+      <div class="ustozlar">
+        <article class="ustoz paydo" style="--rang1:#60a5fa;--rang2:#2563eb"><span class="ustoz__rasm">S</span><h3>Sarvinoz</h3><p>Ustoz</p></article>
+        <article class="ustoz paydo" style="--rang1:#f472b6;--rang2:#e11d48"><span class="ustoz__rasm">M</span><h3>Mashxura</h3><p>Ustoz</p></article>
+        <article class="ustoz paydo" style="--rang1:#a78bfa;--rang2:#7c3aed"><span class="ustoz__rasm">M</span><h3>Muxlisa</h3><p>Ustoz</p></article>
+        <article class="ustoz paydo" style="--rang1:#34d399;--rang2:#059669"><span class="ustoz__rasm">X</span><h3>Xondamir</h3><p>Ustoz</p></article>
+        <article class="ustoz paydo" style="--rang1:#fbbf24;--rang2:#d97706"><span class="ustoz__rasm">C</span><h3>Charos</h3><p>Ustoz</p></article>
+      </div>
+    </section>
+
+
+    <!-- ================= "RAHMAT, USTOZ!" DEVORI ================= -->
+    <section class="rahmat" id="rahmat">
+      <div class="bolim__bosh paydo">
+        <p class="belgi">Thank you, teacher!</p>
+        <h2>Rahmat, ustoz! 💛</h2>
+        <p class="bolim__izoh">O‘quvchilaringizning yurakdan chiqqan so‘zlari</p>
+      </div>
+
+      <div class="rahmat__devor">
+        <!-- Yopishqoq qog'ozchalar — maktubdagi eng ta'sirli jumlalar -->
+        <p class="qogozcha qogozcha--sariq paydo" style="--burilish:-4deg">Siz shunchaki o‘quv markazi emas — <b>ilm maskanini</b> yaratdingiz ✨</p>
+        <p class="qogozcha qogozcha--pushti paydo" style="--burilish:3deg">2 yil ichida <b>200 ga yaqin sertifikat</b> 🎓</p>
+
+        <article class="rahmat__maktub paydo">
+          <span class="rahmat__qoshtirnoq" aria-hidden="true">“</span>
+          <p>Ustoz, maktubingizni o‘qib yuragimiz ezildi. Siz qishlog‘imizda shunchaki o‘quv markazi emas, balki haqiqiy <b>ma’naviyat, odob va ilm maskanini</b> yaratdingiz. 2 yil ichida 200 ga yaqin sertifikat va yuzlab yoshlarning yutuqlari — siz tikkan nihol allaqachon ulkan meva bera boshlaganining isboti.</p>
+          <p>Har bir katta yo‘lda sinovlar bo‘ladi. Ko‘nglingizni xira qilgan holatlarni bilamiz, ammo bir guruh kishilarning mas’uliyatsizligi deb ilmga chanqoq yuzlab yoshlarni bu nurdan ayirmang. <b>Daraxt bir joyda ko‘karadi</b> — siz boshlagan bu xayrli ish qishlog‘imiz kelajagi uchun suv bilan havodek zarur.</p>
+          <p class="rahmat__imzo">— Raysar Academy o‘quvchilari 💛</p>
+        </article>
+
+        <p class="qogozcha qogozcha--yashil paydo" style="--burilish:-3deg">Daraxt bir joyda ko‘karadi 🌳</p>
+        <p class="qogozcha qogozcha--kok paydo" style="--burilish:4deg">Siz tikkan nihol <b>meva bera boshladi</b> 🌱</p>
+      </div>
+    </section>
+
+
+    <!-- ================= KUN SO'ZI + O'YIN ================= -->
+    <section class="bolim bolim--rangli" id="oyin">
+      <div class="bolim__bosh paydo">
+        <p class="belgi">Play &amp; learn</p>
+        <h2>Bir daqiqalik o‘yin</h2>
+        <p class="bolim__izoh">Ingliz tilingizni sinab ko‘ring — natijangiz darhol chiqadi!</p>
+      </div>
+
+      <div class="oyin-joy">
+        <!-- Kun so'zi -->
+        <article class="kun-sozi paydo">
+          <p class="kun-sozi__belgi">📅 Kun so‘zi</p>
+          <p class="kun-sozi__soz" id="soz-en">—</p>
+          <p class="kun-sozi__manosi" id="soz-uz">—</p>
+          <p class="kun-sozi__misol" id="soz-misol">—</p>
+          <button class="tugma tugma--oq tugma--kichik" type="button" id="soz-yangi">Yana bitta so‘z 🔄</button>
+        </article>
+
+        <!-- Test -->
+        <article class="test paydo" aria-live="polite">
+          <div class="test__tepa">
+            <span id="test-raqam">Savol 1 / 6</span>
+            <span id="test-ball">⭐ 0</span>
+          </div>
+          <div class="test__chiziq"><span id="test-chiziq"></span></div>
+          <h3 class="test__savol" id="test-savol">—</h3>
+          <div class="test__javoblar" id="test-javoblar"></div>
+          <div class="test__natija" id="test-natija" hidden>
+            <p class="test__emoji" id="natija-emoji">🎉</p>
+            <h3 id="natija-matn">—</h3>
+            <p id="natija-izoh">—</p>
+            <div class="bosh__tugmalar">
+              <button class="tugma" type="button" id="test-qayta">Qaytadan 🔁</button>
+              <a class="tugma tugma--oq" href="#yozilish">Darsga yozilish →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ================= YOZILISH VA ALOQA ================= -->
+    <section class="bolim" id="aloqa">
+      <div class="aloqa">
+        <div class="aloqa__chap paydo">
+          <p class="belgi">Contact us</p>
+          <h2>Biz bilan bog‘laning</h2>
+          <ul class="aloqa__royxat">
+            <li><span>📍</span><div><small>Manzil</small><b>Billur Market savdo majmuasi</b></div></li>
+            <li><span>📞</span><div><small>Telefon</small><a href="tel:+998998800921"><b>+998 99 880 09 21</b></a></div></li>
+            <li><span>✈️</span><div><small>Telegram</small><b id="telegram-nom">Raysar Academy</b></div></li>
+          </ul>
+        </div>
+
+        <form class="yozilish paydo" id="yozilish" novalidate>
+          <h3>✍️ Darsga yozilish</h3>
+          <p class="yozilish__izoh">Ma’lumotlaringizni yozing — biz siz bilan bog‘lanamiz.</p>
+          <label>Ismingiz
+            <input type="text" id="f-ism" autocomplete="name" placeholder="Masalan: Aziza" required>
+          </label>
+          <label>Telefon raqamingiz
+            <input type="tel" id="f-tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required>
+          </label>
+          <label>Qaysi guruh qiziq?
+            <select id="f-guruh">
+              <option>Hali bilmayman — maslahat kerak</option>
+              <option>Progress</option><option>Master</option><option>Focus</option><option>Smart</option><option>Marvel</option>
+            </select>
+          </label>
+          <p class="yozilish__xato" id="f-xato" role="alert"></p>
+          <div class="yozilish__tugmalar">
+            <button class="tugma" type="submit" data-usul="sms">💬 SMS orqali yuborish</button>
+            <a class="tugma tugma--oq" href="tel:+998998800921">📞 Qo‘ng‘iroq qilish</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ================= PASTKI QISM ================= -->
+  <footer class="past">
+    <!-- Katta iltimos -->
+    <div class="iltimos">
+      <p class="iltimos__nom">RAYSAR ACADEMY</p>
+      <p class="iltimos__matn">Iltimos, ustoz, markazni yopmang! 🙏</p>
+      <p class="iltimos__imzo">Men — Sunnatman 💛</p>
+    </div>
+
+    <div class="past__ichi">
+      <a class="logo logo--oq" href="#bosh"><span class="logo__belgi">RA</span><span class="logo__nom">Raysar <b>Academy</b></span></a>
+      <p class="past__shior">“The best time to start was yesterday. The next best time is <b>now</b>.”</p>
+      <p class="past__kichik">Bu sayt Raysar Academy o‘quvchilari tomonidan ustozlarga sovg‘a sifatida tayyorlandi 💛 · <span id="yil">2026</span></p>
+      <button class="past__sovga" type="button" id="maktubni-qayta">💌 Maktubni qayta o‘qish</button>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
