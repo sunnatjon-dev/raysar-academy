@@ -255,6 +255,7 @@ p { margin: 0; }
 .test__emoji { font-size: 64px; line-height: 1; margin-bottom: 10px; }
 .test__natija h3 { font-size: 26px; }
 .test__natija p { margin-top: 8px; }
+.test__sanoq { color: #64748b; font-size: 15px; font-weight: 600; min-height: 1.4em; }
 
 /* ---------- Aloqa va yozilish ---------- */
 .aloqa { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }

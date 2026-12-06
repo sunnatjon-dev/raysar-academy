@@ -338,7 +338,8 @@ function savolYasa(kalit) {
   return { s: `“${uz}” inglizchasi qaysi?`, togri: en, javoblar: aralashtir([en, ...boshqalar.map((x) => x[0])]) };
 }
 
-const oyin = { taymer: 0, ball: 0, daraja: 0, ishlatilgan: new Set(), savol: null, tugash: 0, kadr: 0, javobKutyapti: false };
+const oyin = { taymer: 0, ball: 0, daraja: 0, ishlatilgan: new Set(), savol: null, tugash: 0, kadr: 0, javobKutyapti: false, sanoq: 0 };
+const QAYTA_SONIYA = 5;   // xato/vaqt tugagach o'yin necha soniyadan keyin o'zi boshidan boshlanadi
 let rekord = 0;
 try { rekord = Number(localStorage.getItem("raysar-rekord")) || 0; } catch (e) {}
 
@@ -361,7 +362,34 @@ function ekran(nomi) {   // "start" | "oyin" | "natija"
   $("test-natija").hidden = nomi !== "natija";
 }
 
+function sanoqniToxtat() {
+  clearInterval(oyin.sanoq);
+  oyin.sanoq = 0;
+  $("natija-sanoq").textContent = "";
+}
+
+// O'yin ekrani ko'rinib turibdimi (foydalanuvchi boshqa joyga o'tib ketgan bo'lsa, o'zi qayta boshlamaymiz)
+function oyinKorinyaptimi() {
+  if (document.hidden) return false;
+  const r = $("test-natija").getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight;
+}
+
+function qaytaSanoq() {
+  let qoldi = QAYTA_SONIYA;
+  const yoz = () => { $("natija-sanoq").textContent = `⏳ ${qoldi} soniyadan keyin o‘yin boshidan boshlanadi…`; };
+  yoz();
+  clearInterval(oyin.sanoq);
+  oyin.sanoq = setInterval(() => {
+    qoldi--;
+    if (qoldi > 0) { yoz(); return; }
+    sanoqniToxtat();
+    if (oyinKorinyaptimi()) oyinniBoshla();
+  }, 1000);
+}
+
 function oyinniBoshla() {
+  sanoqniToxtat();
   oyin.ball = 0;
   oyin.daraja = 0;
   oyin.ishlatilgan.clear();
@@ -477,10 +505,12 @@ function oyinTugadi(sabab) {
   tepaniYoz();
   ekran("natija");
   if (yangiRekord && oyin.ball > 0) konfetti(140);
+  qaytaSanoq();
 }
 
 $("test-boshla").addEventListener("click", oyinniBoshla);
 $("test-qayta").addEventListener("click", oyinniBoshla);
+$("test-yozil").addEventListener("click", sanoqniToxtat);
 tepaniYoz();
 
 
