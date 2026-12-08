@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const harakatKam = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Telegram manzili ma'lum bo'lsa — shu yerga yozing (masalan "raysar_academy"), shunda Telegram tugmasi paydo bo'ladi
-const TELEGRAM = "raysar_academy_chat";
+const TELEGRAM = "ashuroff";
 const TELEFON = "+998998800921";
 
 
@@ -517,7 +517,8 @@ tepaniYoz();
 // ---------- 8. Darsga yozilish shakli ----------
 const forma = $("yozilish");
 if (TELEGRAM) {
-  // Telegram manzili berilgan bo'lsa — nomini havolaga aylantiramiz va tugma qo'shamiz
+  // Telegram manzili — ustozning SHAXSIY akkaunti: aloqa ro'yxatida havola + formada "Telegram orqali yuborish" tugmasi.
+  // (Umumiy guruh manzilini bu yerga qo'ymang — o'quvchining ismi va telefoni hammaga ko'rinib qoladi.)
   const nom = $("telegram-nom");
   nom.innerHTML = `<a href="https://t.me/${TELEGRAM}" target="_blank" rel="noopener">@${TELEGRAM}</a>`;
   const tg = document.createElement("button");
@@ -527,6 +528,8 @@ if (TELEGRAM) {
   tg.textContent = "✈️ Telegram orqali yuborish";
   forma.querySelector(".yozilish__tugmalar").prepend(tg);
 }
+// Kompyuterda (sichqoncha bilan, sensorli ekransiz) SMS ilovasi yo'q — sms: havolasi hech narsa qilmaydi
+const smsBormi = window.matchMedia("(pointer: coarse)").matches;
 
 forma.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -534,6 +537,7 @@ forma.addEventListener("submit", (e) => {
   const tel = $("f-tel").value.trim();
   const guruh = $("f-guruh").value;
   const xato = $("f-xato");
+  xato.classList.remove("yozilish__xato--malumot");
   if (!ism) { xato.textContent = "Iltimos, ismingizni yozing."; $("f-ism").focus(); return; }
   if (tel.replace(/\D/g, "").length < 9) { xato.textContent = "Iltimos, telefon raqamingizni to‘liq yozing."; $("f-tel").focus(); return; }
   xato.textContent = "";
@@ -541,10 +545,20 @@ forma.addEventListener("submit", (e) => {
   const xabar = `Assalomu alaykum! Raysar Academy'da o'qimoqchiman.\nIsm: ${ism}\nTelefon: ${tel}\nGuruh: ${guruh}`;
   const usul = e.submitter?.dataset.usul || "sms";
   if (usul === "telegram" && TELEGRAM) {
-    window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(xabar)}`, "_blank", "noopener");
-  } else {
-    window.location.href = `sms:${TELEFON}?body=${encodeURIComponent(xabar)}`;
+    const manzil = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(xabar)}`;
+    const oyna = window.open(manzil, "_blank");
+    if (oyna) oyna.opener = null;
+    else window.location.href = manzil;   // yangi oyna bloklangan bo'lsa — shu oynada ochamiz
+    return;
   }
+  if (!smsBormi) {
+    xato.classList.add("yozilish__xato--malumot");
+    xato.textContent = TELEGRAM
+      ? "Kompyuterdan SMS yuborib bo‘lmaydi. “Telegram orqali yuborish” tugmasini bosing yoki +998 99 880 09 21 raqamiga qo‘ng‘iroq qiling."
+      : "Kompyuterdan SMS yuborib bo‘lmaydi. Iltimos, +998 99 880 09 21 raqamiga qo‘ng‘iroq qiling yoki saytni telefoningizda oching.";
+    return;
+  }
+  window.location.href = `sms:${TELEFON}?body=${encodeURIComponent(xabar)}`;
 });
 
 $("yil").textContent = new Date().getFullYear();

@@ -92,10 +92,10 @@ p { margin: 0; }
   position: relative;
 }
 .logo__belgi::after { content: ""; position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--sariq); border: 2px solid var(--fon); }
-.logo__nom { font: 600 17px/1 var(--sarlavha-shrift); }
+.logo__nom { font: 600 17px/1 var(--sarlavha-shrift); white-space: nowrap; }
 .logo__nom b { color: var(--kok); font-weight: 800; }
 .menyu { display: flex; gap: 26px; margin-left: auto; }
-.menyu a { text-decoration: none; font-weight: 700; color: var(--matn); position: relative; }
+.menyu a { text-decoration: none; font-weight: 700; color: var(--matn); position: relative; white-space: nowrap; }
 .menyu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 3px; background: var(--sariq); transform: scaleX(0); transition: transform .25s; }
 .menyu a:hover::after { transform: scaleX(1); }
 .menyu-tugma { display: none; }
@@ -205,7 +205,7 @@ p { margin: 0; }
 .guruh[aria-pressed="true"] .guruh__orqa { transform: rotateY(0); }
 
 /* ---------- Ustozlar ---------- */
-.ustozlar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.ustozlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .ustoz {
   background: var(--oq); border-radius: var(--radius); padding: 30px 16px 24px; text-align: center;
   border: 1px solid var(--chiziq); box-shadow: var(--soya);
@@ -263,8 +263,9 @@ p { margin: 0; }
 .aloqa__royxat li { display: flex; gap: 16px; align-items: center; background: var(--oq); border-radius: 18px; padding: 16px 18px; border: 1px solid var(--chiziq); }
 .aloqa__royxat li > span { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--kok-och); font-size: 22px; }
 .aloqa__royxat small { display: block; color: var(--xira); font-weight: 700; }
-.aloqa__royxat b { color: var(--siyoh); font-size: 18px; }
-.aloqa__royxat a { text-decoration: none; }
+.aloqa__royxat b { color: var(--siyoh); font-size: 18px; overflow-wrap: anywhere; }
+.aloqa__royxat li > div { min-width: 0; }
+.aloqa__royxat a { text-decoration: none; display: inline-block; padding: 8px 0; margin: -8px 0; }
 
 .yozilish {
   background: var(--oq); border-radius: var(--radius); padding: 30px;
@@ -280,6 +281,7 @@ p { margin: 0; }
 }
 .yozilish input:focus, .yozilish select:focus { outline: none; border-color: var(--kok); background: #fff; }
 .yozilish__xato { min-height: 1.4em; color: #be123c; font-weight: 700; margin-bottom: 6px; }
+.yozilish__xato--malumot { color: var(--kok); }
 .yozilish__tugmalar { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------- Pastki qism ---------- */
@@ -363,8 +365,11 @@ p { margin: 0; }
   .bosh__rasm { max-width: 520px; margin: 0 auto; }
   .kartalar--4, .raqamlar { grid-template-columns: repeat(2, 1fr); }
   .guruhlar { grid-template-columns: repeat(3, 1fr); }
-  .ustozlar { grid-template-columns: repeat(3, 1fr); }
-  .oyin-joy, .aloqa { grid-template-columns: 1fr; }
+  .ustozlar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .oyin-joy, .aloqa { grid-template-columns: minmax(0, 1fr); }
+  /* Planshetda tepa menyu bitta qatorga sigsin: "Darsga yozilish" tugmasi bosh qismda baribir bor */
+  .menyu { gap: 18px; }
+  .tepa__ichi > .tugma { display: none; }
 }
 
 /* ---------- Telefon ---------- */
@@ -401,8 +406,8 @@ p { margin: 0; }
   .guruhlar { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .guruh { height: 170px; }
   .guruh:last-child { grid-column: 1 / -1; }
-  .ustozlar { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .ustoz:last-child { grid-column: 1 / -1; }
+  .ustozlar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ustoz h3 { overflow-wrap: anywhere; font-size: clamp(15px, 4.2vw, 19px); }
   .test { padding: 22px 18px; }
   .test__javoblar { grid-template-columns: 1fr; }
   .yozilish { padding: 24px 18px; }
@@ -413,6 +418,16 @@ p { margin: 0; }
 }
 
 /* ---------- Animatsiyani yoqtirmaydiganlar uchun ---------- */
+/* Juda tor telefonlar (320–359px): ustoz kartasidagi rasm kichikroq */
+@media (max-width: 359px) {
+  .ustoz { padding: 22px 10px 18px; }
+  .ustoz__rasm { width: 72px; height: 72px; font-size: 30px; }
+  .ustoz h3 { font-size: 15px; }
+  .aloqa__royxat li { padding: 14px 12px; gap: 12px; }
+  .aloqa__royxat b { font-size: 15px; }
+  .logo__nom { white-space: normal; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
